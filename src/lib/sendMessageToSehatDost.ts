@@ -11,8 +11,7 @@ export class SehatDostApiError extends Error {
 function getChatApiUrl(): string {
   const fromEnv = import.meta.env.VITE_CHAT_API_URL?.trim();
   if (fromEnv) return fromEnv;
-  if (import.meta.env.DEV) return '/api/chat';
-  return 'http://localhost:5000/chat';
+  return 'https://sehatbackend-ya8m.onrender.com/chat';
 }
 
 const CHAT_API_URL = getChatApiUrl();
@@ -57,12 +56,11 @@ function normalizeOutput(raw: unknown): SehatDostResponseData | null {
 }
 
 /**
- * POST { message, language? } to the Sehat Dost backend.
- * Dev default: /api/chat (proxied to localhost:5000 by Vite).
+ * POST { message } to the Sehat Dost backend on Render.
  */
 export async function sendMessageToSehatDost(
   message: string,
-  language: Language = 'en'
+  _language: Language = 'en'
 ): Promise<SehatDostApiResponse> {
   try {
     const response = await fetch(CHAT_API_URL, {
@@ -70,7 +68,7 @@ export async function sendMessageToSehatDost(
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ message, language }),
+      body: JSON.stringify({ message }),
     });
 
     const data: unknown = await response.json().catch(() => null);
