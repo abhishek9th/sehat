@@ -1,21 +1,11 @@
 import { useState, useEffect, useRef } from 'react';
-import {
-  Stethoscope,
-  Activity,
-  Brain,
-  Bone,
-  Eye,
-  Baby,
-  ChevronRight,
-  ChevronDown,
-  ArrowRight,
-  Info,
-} from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import ChatPage from './pages/ChatPage';
 import SehatDostHeading from './components/SehatDostHeading';
 import LanguageSwitch from './components/LanguageSwitch';
 import AppFooter from './components/AppFooter';
 import { useLanguage } from './i18n/LanguageContext';
+import { awarenessImages } from './i18n/awarenessContent';
 
 function useInView(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
@@ -41,37 +31,17 @@ function useInView(threshold = 0.1) {
   return { ref, inView };
 }
 
-const serviceIcons = [
-  <Activity className="w-7 h-7" />,
-  <Brain className="w-7 h-7" />,
-  <Bone className="w-7 h-7" />,
-  <Eye className="w-7 h-7" />,
-  <Baby className="w-7 h-7" />,
-  <Stethoscope className="w-7 h-7" />,
-];
-
-const serviceColors = [
-  'bg-red-50 text-red-500',
-  'bg-purple-50 text-purple-500',
-  'bg-blue-50 text-blue-500',
-  'bg-cyan-50 text-cyan-500',
-  'bg-pink-50 text-pink-500',
-  'bg-green-50 text-green-500',
-];
-
-const serviceImages = [
-  'https://images.pexels.com/photos/3846028/pexels-photo-3846028.jpeg?auto=compress&cs=tinysrgb&w=800',
-  'https://images.pexels.com/photos/7088534/pexels-photo-7088534.jpeg?auto=compress&cs=tinysrgb&w=800',
-  'https://images.pexels.com/photos/5473182/pexels-photo-5473182.jpeg?auto=compress&cs=tinysrgb&w=800',
-  'https://images.pexels.com/photos/5752287/pexels-photo-5752287.jpeg?auto=compress&cs=tinysrgb&w=800',
-  'https://images.pexels.com/photos/6849558/pexels-photo-6849558.jpeg?auto=compress&cs=tinysrgb&w=800',
-  'https://images.pexels.com/photos/5215024/pexels-photo-5215024.jpeg?auto=compress&cs=tinysrgb&w=800',
-];
+function FadeBlendImage({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="awareness-image-blend" aria-hidden={alt === ''}>
+      <img src={src} alt={alt} loading="lazy" />
+    </div>
+  );
+}
 
 function Services() {
   const { t } = useLanguage();
   const { ref, inView } = useInView();
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   return (
     <section id="services" className="py-6 bg-neutral-tint relative overflow-hidden">
@@ -89,94 +59,71 @@ function Services() {
 
       <div ref={ref} className="w-full px-4">
         <div className="relative -top-7">
-        <div className={`text-center mb-8 ${inView ? 'animate-slide-up' : 'opacity-0'}`}>
-          <h1 className="text-xl font-bold leading-snug mb-3">
-            <span className="block text-[1.84em] font-bold text-[#559653] mb-[2rem] translate-x-[10px]">
-              <SehatDostHeading />
-            </span>
-            <span className="block text-[1.21em] text-[#457a44]">{t.hero.healthInfo}</span>
-            <span className="block text-[1.1em] text-[#457a44]">{t.hero.tagline}</span>
-          </h1>
-          <p className="text-[1.05rem] text-black leading-relaxed mb-[5.25rem]">
-            {t.hero.paragraph}
-          </p>
-        </div>
+          <div className={`text-center mb-8 ${inView ? 'animate-slide-up' : 'opacity-0'}`}>
+            <h1 className="text-xl font-bold leading-snug mb-3">
+              <span className="block text-[1.84em] font-bold text-[#559653] mb-[2rem] translate-x-[10px]">
+                <SehatDostHeading />
+              </span>
+              <span className="block text-[1.21em] text-[#457a44]">{t.hero.healthInfo}</span>
+              <span className="block text-[1.1em] text-[#457a44]">{t.hero.tagline}</span>
+            </h1>
+            <p className="text-[1.05rem] text-black leading-relaxed mb-[5.25rem]">
+              {t.hero.paragraph}
+            </p>
+          </div>
 
-        <div className={`text-center mb-6 ${inView ? 'animate-slide-up' : 'opacity-0'}`}>
-          <h2 className="text-xl font-bold text-[#457a44]">{t.services.heading}</h2>
-        </div>
+          <div className={`text-center mb-6 ${inView ? 'animate-slide-up' : 'opacity-0'}`}>
+            <h2 className="text-xl font-bold text-[#457a44]">{t.services.heading}</h2>
+          </div>
 
-        <div className="grid grid-cols-1 gap-3">
-          {t.serviceItems.map((service, index) => {
-            const isExpanded = expandedIndex === index;
-
-            return (
-              <div
-                key={index}
-                className={`glass-card-solid p-4 card-hover ${
+          <div className="grid grid-cols-1 gap-5">
+            {t.awarenessItems.map((item, index) => (
+              <article
+                key={item.title}
+                className={`glass-card-solid overflow-hidden card-hover ${
                   inView ? 'animate-slide-up' : 'opacity-0'
                 }`}
                 style={{ animationDelay: `${index * 80}ms` }}
               >
-                <div className="flex items-center gap-3">
-                  <div className={`w-10 h-10 ${serviceColors[index]} rounded-xl flex items-center justify-center flex-shrink-0 [&>svg]:w-5 [&>svg]:h-5`}>
-                    {serviceIcons[index]}
-                  </div>
-                  <h3 className="text-base font-bold text-neutral-charcoal">{service.title}</h3>
-                </div>
+                <FadeBlendImage src={awarenessImages[index]} alt={item.title} />
 
-                <button
-                  type="button"
-                  onClick={() => setExpandedIndex(isExpanded ? null : index)}
-                  className="mt-3 inline-flex items-center gap-1 text-sm text-sage font-semibold hover:gap-2 transition-all"
-                >
-                  {isExpanded ? t.services.showLess : t.services.learnMore}
-                  {isExpanded ? (
-                    <ChevronDown className="w-3.5 h-3.5 rotate-180 transition-transform" />
-                  ) : (
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  )}
-                </button>
+                <div className="px-4 pb-4 -mt-2">
+                  <h3 className="text-base font-bold text-neutral-charcoal mb-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-neutral-medium leading-relaxed mb-3">
+                    {item.intro}
+                  </p>
 
-                {isExpanded && (
-                  <div className="mt-3 pt-3 border-t border-sage-light/50 animate-slide-up space-y-3">
-                    <img
-                      src={serviceImages[index]}
-                      alt={service.title}
-                      className="w-full h-36 object-cover rounded-xl"
-                    />
-                    <p className="text-sm text-neutral-medium leading-relaxed">{service.description}</p>
-                    <p className="text-sm text-neutral-charcoal leading-relaxed">{service.details}</p>
-                    <ul className="text-sm text-neutral-medium space-y-1.5">
-                      {service.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2">
-                          <span className="text-sage mt-1">•</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+                  <ul className="text-sm text-neutral-charcoal space-y-2 mb-3">
+                    {item.tips.map((tip) => (
+                      <li key={tip} className="flex items-start gap-2">
+                        <span className="text-sage mt-1 flex-shrink-0">•</span>
+                        <span className="leading-relaxed">{tip}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <div className="mt-3 pt-3 border-t border-sage-light/40">
                   <div className="flex gap-2.5 rounded-xl bg-sage-lighter/50 px-3 py-2.5">
-                    <Info className="w-4 h-4 text-sage flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <ShieldCheck
+                      className="w-4 h-4 text-sage flex-shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
                     <div className="min-w-0">
                       <p className="text-xs font-semibold text-[#457a44] mb-0.5">
-                        {t.services.importantLabel}
+                        {t.services.rememberLabel}
                       </p>
                       <p className="text-xs text-neutral-medium leading-relaxed">
-                        {service.importantInfo}
+                        {item.remember}
                       </p>
                     </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              </article>
+            ))}
+          </div>
 
-        <AppFooter />
+          <AppFooter />
         </div>
       </div>
     </section>

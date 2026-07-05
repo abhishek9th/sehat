@@ -648,3 +648,60 @@
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
 }
 
+/* --------------------------------------------------------------------------
+ * Awareness section — soft fade-blend images (no solid borders)
+ * ------------------------------------------------------------------------ */
+
+.awareness-image-blend {
+  position: relative;
+  width: calc(100% + 2rem);
+  height: 10.5rem;
+  margin: -0.5rem -1rem 0.5rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.awareness-image-blend img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+  border-radius: 0;
+  display: block;
+  transform: scale(1.06);
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 14%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.85) 86%, transparent 100%),
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.9) 90%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 14%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.85) 86%, transparent 100%),
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.9) 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+
+.awareness-image-blend::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 68% at 50% 48%,
+    transparent 42%,
+    rgba(245, 246, 247, 0.35) 72%,
+    rgba(245, 246, 247, 0.92) 100%
+  );
+}
+
+.awareness-image-blend::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  z-index: 1;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, transparent 58%, black 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, transparent 58%, black 100%);
+  opacity: 0.55;
+}
+

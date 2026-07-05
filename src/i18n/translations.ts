@@ -1,12 +1,7 @@
-export type Language = 'en' | 'hi';
+import type { AwarenessItem } from './awarenessContent';
+import { awarenessItemsEn, awarenessItemsHi } from './awarenessContent';
 
-export interface ServiceTranslation {
-  title: string;
-  description: string;
-  details: string;
-  highlights: string[];
-  importantInfo: string;
-}
+export type Language = 'en' | 'hi';
 
 export interface Translations {
   hero: {
@@ -16,11 +11,9 @@ export interface Translations {
   };
   services: {
     heading: string;
-    learnMore: string;
-    showLess: string;
-    importantLabel: string;
+    rememberLabel: string;
   };
-  serviceItems: ServiceTranslation[];
+  awarenessItems: AwarenessItem[];
   footer: {
     tagline: string;
     mission: string;
@@ -65,120 +58,6 @@ export interface Translations {
   pageTitle: string;
 }
 
-const serviceItemsEn: ServiceTranslation[] = [
-  {
-    title: 'Cardiology',
-    description: 'Comprehensive heart care with state-of-the-art diagnostic and treatment options.',
-    details:
-      'Heart health awareness helps you recognize early warning signs such as chest discomfort, shortness of breath, and unusual fatigue. Simple habits like regular blood pressure checks, balanced nutrition, and daily movement can significantly reduce long-term cardiovascular risk.',
-    highlights: ['Blood pressure monitoring', 'Heart-healthy diet tips', 'When to seek urgent care'],
-    importantInfo:
-      'Chest pain with sweating, nausea, or pain spreading to the arm or jaw needs immediate emergency care—do not wait. Adults over 40 should check blood pressure at least once a year.',
-  },
-  {
-    title: 'Neurology',
-    description: 'Expert neurological care for brain and nervous system conditions.',
-    details:
-      'Neurological awareness covers headaches, dizziness, memory changes, and nerve-related symptoms. Quality sleep, stress management, and hydration support brain health, while persistent or sudden symptoms should be evaluated by a specialist.',
-    highlights: ['Migraine & headache guidance', 'Stroke warning signs', 'Brain health habits'],
-    importantInfo:
-      'Use FAST for stroke: Face drooping, Arm weakness, Speech difficulty—Time to call emergency services immediately. Sudden severe headache unlike any before also needs urgent care.',
-  },
-  {
-    title: 'Orthopedics',
-    description: 'Advanced bone and joint care with minimally invasive techniques.',
-    details:
-      'Bone and joint awareness focuses on injury prevention, posture, and mobility. Stretching, strengthening exercises, and safe lifting techniques help protect knees, back, and shoulders—especially with age or physical work.',
-    highlights: ['Joint pain prevention', 'Safe exercise tips', 'Fracture & sprain care'],
-    importantInfo:
-      'For fresh injuries, remember RICE: Rest, Ice, Compression, Elevation. See a doctor if the joint looks deformed, you cannot bear weight, or pain and swelling worsen after 48 hours.',
-  },
-  {
-    title: 'Ophthalmology',
-    description: 'Complete eye care services from routine exams to complex surgeries.',
-    details:
-      'Eye health awareness includes regular vision checks, screen-time breaks, and protection from UV light. Blurred vision, eye pain, or sudden vision loss need prompt medical attention to prevent complications.',
-    highlights: ['Digital eye strain relief', 'Vision check reminders', 'Protecting eyes outdoors'],
-    importantInfo:
-      'Sudden vision loss, flashes of light, or many new floaters can signal a serious eye emergency—seek care the same day. Adults 40+ should have a complete eye exam every 1–2 years.',
-  },
-  {
-    title: 'Pediatrics',
-    description: 'Specialized care for infants, children, and adolescents.',
-    details:
-      'Child health awareness supports vaccination schedules, nutrition, growth monitoring, and fever management at home. Parents can learn when mild illness can be managed safely and when a pediatric visit is necessary.',
-    highlights: ['Immunization awareness', 'Child nutrition basics', 'Fever & hydration guidance'],
-    importantInfo:
-      'Follow your local immunization schedule on time—vaccines prevent life-threatening diseases. In infants and young children, signs of dehydration (very dry mouth, no tears, sunken eyes) need urgent medical attention.',
-  },
-  {
-    title: 'General Medicine',
-    description: 'Primary care services for all your health needs and concerns.',
-    details:
-      'General medicine covers everyday health—from seasonal flu and allergies to diabetes and hypertension awareness. Regular checkups, honest symptom tracking, and preventive screening remain the foundation of long-term wellness.',
-    highlights: ['Routine checkup guidance', 'Common illness care', 'Preventive health habits'],
-    importantInfo:
-      'Annual health checkups help catch diabetes, hypertension, and anemia early—especially after age 40. Persistent fever beyond 3 days, unexplained weight loss, or breathlessness at rest should be evaluated by a doctor.',
-  },
-];
-
-const serviceItemsHi: ServiceTranslation[] = [
-  {
-    title: 'हृदय रोग',
-    description: 'आधुनिक निदान और उपचार विकल्पों के साथ व्यापक हृदय देखभाल।',
-    details:
-      'हृदय स्वास्थ्य जागरूकता आपको सीने में असुविधा, सांस फूलना और असामान्य थकान जैसे शुरुआती लक्षण पहचानने में मदद करती है। नियमित रक्तचाप जांच, संतुलित आहार और रोजाना गतिविधि जैसी साधारण आदतें दीर्घकालिक हृदय जोखिम को काफी कम कर सकती हैं।',
-    highlights: ['रक्तचाप की निगरानी', 'हृदय-स्वस्थ आहार सुझाव', 'तुरंत देखभाल कब लें'],
-    importantInfo:
-      'पसीना, मितली या हाथ/जबड़े तक फैलने वाले सीने के दर्द के लिए तुरंत आपातकालीन देखभाल जरूरी है—इंतजार न करें। 40+ उम्र के वयस्कों को साल में कम से कम एक बार रक्तचाप जांचना चाहिए।',
-  },
-  {
-    title: 'न्यूरोलॉजी',
-    description: 'मस्तिष्क और तंत्रिका तंत्र की स्थितियों के लिए विशेषज्ञ न्यूरोलॉजिकल देखभाल।',
-    details:
-      'न्यूरोलॉजिकल जागरूकता में सिरदर्द, चक्कर, याददाश्त में बदलाव और तंत्रिका से जुड़े लक्षण शामिल हैं। अच्छी नींद, तनाव प्रबंधन और हाइड्रेशन मस्तिष्क स्वास्थ्य को सहारा देते हैं, जबकि लगातार या अचानक लक्षणों के लिए विशेषज्ञ से मिलना चाहिए।',
-    highlights: ['माइग्रेन और सिरदर्द मार्गदर्शन', 'स्ट्रोक चेतावनी संकेत', 'मस्तिष्क स्वास्थ्य की आदतें'],
-    importantInfo:
-      'स्ट्रोक के लिए FAST याद रखें: Face (चेहरा झुकना), Arm (हाथ की कमजोरी), Speech (बोलने में कठिनाई)—Time (तुरंत आपातकालीन सेवा बुलाएं)। पहले से अलग अचानक तेज सिरदर्द भी तुरंत देखभाल मांगता है।',
-  },
-  {
-    title: 'ऑर्थोपेडिक्स',
-    description: 'न्यूनतम हस्तक्षेप वाली तकनीकों के साथ उन्नत हड्डी और जोड़ देखभाल।',
-    details:
-      'हड्डी और जोड़ जागरूकता चोट की रोकथाम, सही मुद्रा और गतिशीलता पर केंद्रित है। खिंचाव, मजबूत करने वाले व्यायाम और सुरक्षित उठाने की तकनीकें घुटने, पीठ और कंधों की रक्षा करती हैं—विशेषकर उम्र या शारीरिक काम के साथ।',
-    highlights: ['जोड़ों के दर्द की रोकथाम', 'सुरक्षित व्यायाम सुझाव', 'फ्रैक्चर और मोच की देखभाल'],
-    importantInfo:
-      'नई चोट पर RICE याद रखें: Rest (आराम), Ice (बर्फ), Compression (दबाव), Elevation (उठाकर रखना)। जोड़ टेढ़ा दिखे, वजन न उठा पाएं, या 48 घंटे बाद दर्द/सूजन बढ़े तो डॉक्टर से मिलें।',
-  },
-  {
-    title: 'नेत्र विज्ञान',
-    description: 'नियमित जांच से जटिल सर्जरी तक पूर्ण नेत्र देखभाल सेवाएं।',
-    details:
-      'नेत्र स्वास्थ्य जागरूकता में नियमित दृष्टि जांच, स्क्रीन से ब्रेक और UV से सुरक्षा शामिल है। धुंधली दृष्टि, आंख में दर्द या अचानक दृष्टि हानि को तुरंत चिकित्सा ध्यान देना चाहिए।',
-    highlights: ['डिजिटल आंख थकान से राहत', 'दृष्टि जांच अनुस्मारक', 'बाहर आंखों की सुरक्षा'],
-    importantInfo:
-      'अचानक दृष्टि हानि, रोशनी की चमक, या कई नए धब्बे गंभीर नेत्र आपातकाल का संकेत हो सकते हैं—उसी दिन देखभाल लें। 40+ वयस्कों को हर 1–2 साल में पूर्ण नेत्र जांच करानी चाहिए।',
-  },
-  {
-    title: 'बाल रोग',
-    description: 'शिशुओं, बच्चों और किशोरों के लिए विशेष देखभाल।',
-    details:
-      'बाल स्वास्थ्य जागरूकता टीकाकरण अनुसूची, पोषण, विकास निगरानी और घर पर बुखार प्रबंधन का समर्थन करती है। माता-पिता सीख सकते हैं कि हल्की बीमारी घर पर सुरक्षित रूप से संभाली जा सकती है और बाल रोग विशेषज्ञ कब जरूरी है।',
-    highlights: ['टीकाकरण जागरूकता', 'बाल पोषण की बुनियाद', 'बुखार और हाइड्रेशन मार्गदर्शन'],
-    importantInfo:
-      'स्थानीय टीकाकरण अनुसूची समय पर पूरी करें—टीके जानलेवा बीमारियों से बचाते हैं। शिशुओं में निर्जलीकरण (बहुत सूखा मुंह, आंसू न आना, धंसी आंखें) के लिए तुरंत चिकित्सा ध्यान जरूरी है।',
-  },
-  {
-    title: 'सामान्य चिकित्सा',
-    description: 'आपकी सभी स्वास्थ्य जरूरतों और चिंताओं के लिए प्राथमिक देखभाल सेवाएं।',
-    details:
-      'सामान्य चिकित्सा रोजमर्रा के स्वास्थ्य को कवर करती है—मौसमी फ्लू और एलर्जी से लेकर मधुमेह और उच्च रक्तचाप जागरूकता तक। नियमित जांच, ईमानदार लक्षण ट्रैकिंग और निवारक स्क्रीनिंग दीर्घकालिक स्वास्थ्य की नींव हैं।',
-    highlights: ['नियमित जांच मार्गदर्शन', 'सामान्य बीमारी की देखभाल', 'निवारक स्वास्थ्य आदतें'],
-    importantInfo:
-      'सालाना स्वास्थ्य जांच मधुमेह, उच्च रक्तचाप और खून की कमी को जल्दी पकड़ने में मदद करती है—विशेषकर 40+ उम्र में। 3 दिन से अधिक बुखार, बिना कारण वजन घटना, या आराम पर सांस फूलना डॉक्टर से जांच कराएं।',
-  },
-];
-
 export const translations: Record<Language, Translations> = {
   en: {
     hero: {
@@ -189,11 +68,9 @@ export const translations: Record<Language, Translations> = {
     },
     services: {
       heading: 'Comprehensive Healthcare Solutions',
-      learnMore: 'Learn More',
-      showLess: 'Show Less',
-      importantLabel: 'Good to know',
+      rememberLabel: 'Remember',
     },
-    serviceItems: serviceItemsEn,
+    awarenessItems: awarenessItemsEn,
     footer: {
       tagline: 'Your trusted health awareness companion',
       mission: 'Free healthcare guidance for every family, in simple everyday language.',
@@ -254,11 +131,9 @@ export const translations: Record<Language, Translations> = {
     },
     services: {
       heading: 'व्यापक स्वास्थ्य समाधान',
-      learnMore: 'और जानें',
-      showLess: 'कम दिखाएं',
-      importantLabel: 'जानना जरूरी',
+      rememberLabel: 'याद रखें',
     },
-    serviceItems: serviceItemsHi,
+    awarenessItems: awarenessItemsHi,
     footer: {
       tagline: 'आपका भरोसेमंद स्वास्थ्य जागरूकता साथी',
       mission: 'हर परिवार के लिए मुफ्त स्वास्थ्य मार्गदर्शन, सरल रोजमर्रा की भाषा में।',
