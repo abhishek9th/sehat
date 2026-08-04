@@ -10,390 +10,71 @@
   html,
   body,
   #root {
-    height: 100%;
+    min-height: 100%;
   }
 
   body {
-    @apply bg-neutral-tint text-neutral-charcoal font-sans antialiased;
+    @apply bg-white text-text-dark font-sans antialiased;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  :lang(hi) body,
+  :lang(hi) {
+    font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-bold;
+    margin: 0;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
   }
 
   ::selection {
-    @apply bg-sage-light text-neutral-charcoal;
+    @apply bg-green-pale text-green-deep;
   }
 }
 
 @layer components {
-  .glass-card {
-    @apply bg-white/80 backdrop-blur-xl rounded-2xl shadow-glass border border-white/50;
+  .btn-primary {
+    @apply bg-marigold text-white font-bold px-6 py-3.5 rounded-[14px]
+           shadow-marigold transition-all duration-150
+           hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply bg-white text-green-deep font-bold px-6 py-3.5 rounded-[14px]
+           border-2 border-green-mid transition-all duration-150
+           hover:-translate-y-0.5;
   }
 
   .glass-card-solid {
-    @apply bg-white rounded-2xl shadow-soft border border-sage-light/50;
-  }
-
-  .btn-primary {
-    @apply bg-sage text-white font-semibold px-6 py-3 rounded-xl
-           transition-all duration-300 ease-out
-           hover:bg-sage/90 hover:shadow-lg hover:-translate-y-0.5
-           active:translate-y-0 active:shadow-md;
-  }
-
-  .btn-secondary {
-    @apply bg-white text-sage font-semibold px-6 py-3 rounded-xl
-           border-2 border-sage transition-all duration-300 ease-out
-           hover:bg-sage hover:text-white hover:-translate-y-0.5
-           active:translate-y-0;
-  }
-
-  .btn-ghost {
-    @apply text-neutral-charcoal font-medium px-4 py-2 rounded-lg
-           transition-all duration-200 ease-out
-           hover:bg-sage-light hover:text-sage;
+    @apply bg-white rounded-2xl shadow-soft border border-[#e3f3e9];
   }
 
   .input-field {
-    @apply w-full px-4 py-3 rounded-xl bg-white border border-neutral-light
-           text-neutral-charcoal placeholder:text-neutral-medium
-           transition-all duration-200 ease-out
-           focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage;
-  }
-
-  .card-hover {
-    @apply transition-all duration-300 ease-out
-           hover:shadow-card hover:-translate-y-1 hover:border-sage/30;
-  }
-
-  .gradient-text {
-    @apply bg-gradient-to-r from-sage to-success bg-clip-text text-transparent;
-  }
-
-  .floating-shape {
-    @apply absolute rounded-full opacity-60 animate-float;
-    background: radial-gradient(circle, rgba(127, 183, 126, 0.2) 0%, transparent 70%);
-  }
-
-  .section-heading {
-    @apply text-3xl md:text-4xl font-bold text-neutral-charcoal mb-4;
-  }
-
-  .section-subheading {
-    @apply text-lg text-neutral-medium max-w-2xl;
-  }
-
-  /* ── Desktop Phone Frame (iPhone 15 Pro) ── */
-  .phone-scale-wrapper {
-    transform-origin: center center;
-    will-change: transform;
-  }
-
-  .desktop-health-panel {
-    animation: fadeIn 0.8s ease-out forwards;
-  }
-
-  .desktop-health-panel p {
-    text-wrap: pretty;
-  }
-
-  .desktop-dost-heading {
-    display: inline-block;
-    background: #ffffff;
-    color: #2f3a3d;
-    font-weight: 700;
-    font-size: 4.05rem;
-    line-height: 1;
-    padding: 0.45em 0.38em 0.22em;
-    margin-bottom: 1.5rem;
-  }
-
-  @media (min-width: 1280px) {
-    .desktop-dost-heading {
-      font-size: 5.4rem;
-    }
-  }
-
-  .phone-device {
-    position: relative;
-    border-radius: 52px;
-    background: linear-gradient(
-      168deg,
-      #a8a8b0 0%,
-      #8a8a94 14%,
-      #9e9ea6 28%,
-      #72727c 48%,
-      #868690 62%,
-      #686872 82%,
-      #7c7c86 100%
-    );
-    box-shadow:
-      0 0 0 0.5px rgba(180, 180, 190, 0.5),
-      0 0 0 1px rgba(60, 60, 68, 0.35),
-      0 1px 3px rgba(255, 255, 255, 0.25) inset,
-      0 -1px 4px rgba(0, 0, 0, 0.18) inset,
-      0 30px 60px rgba(0, 0, 0, 0.5),
-      0 12px 24px rgba(0, 0, 0, 0.25);
-    transform: translateZ(0);
-  }
-
-  .phone-reflection {
-    position: absolute;
-    inset: 0;
-    border-radius: 52px;
-    background: linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.06) 20%,
-      transparent 42%,
-      transparent 65%,
-      rgba(255, 255, 255, 0.04) 85%,
-      rgba(255, 255, 255, 0.1) 100%
-    );
-    z-index: 20;
-  }
-
-  .phone-reflection-edge {
-    position: absolute;
-    inset: 1px;
-    border-radius: 51px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.12);
-    z-index: 19;
-  }
-
-  .phone-btn {
-    position: absolute;
-    background: linear-gradient(180deg, #9a9aa4 0%, #6e6e78 45%, #82828c 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 0 0 0.5px rgba(50, 50, 58, 0.5),
-      -1px 0 2px rgba(0, 0, 0, 0.2);
-    z-index: 15;
-  }
-
-  .phone-btn-action {
-    left: -2.5px;
-    top: 20%;
-    width: 3px;
-    height: 22px;
-    border-radius: 2px 0 0 2px;
-  }
-
-  .phone-btn-mute {
-    left: -2.5px;
-    top: 26%;
-    width: 3px;
-    height: 14px;
-    border-radius: 2px 0 0 2px;
-  }
-
-  .phone-btn-volume-up {
-    left: -2.5px;
-    top: 31%;
-    width: 3px;
-    height: 28px;
-    border-radius: 2px 0 0 2px;
-  }
-
-  .phone-btn-volume-down {
-    left: -2.5px;
-    top: 38%;
-    width: 3px;
-    height: 28px;
-    border-radius: 2px 0 0 2px;
-  }
-
-  .phone-btn-power {
-    right: -2.5px;
-    top: 28%;
-    width: 3px;
-    height: 48px;
-    border-radius: 0 2px 2px 0;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35),
-      0 0 0 0.5px rgba(50, 50, 58, 0.5),
-      1px 0 2px rgba(0, 0, 0, 0.2);
-  }
-
-  .phone-body {
-    position: absolute;
-    inset: 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .phone-bezel {
-    padding: 6px;
-    background: #000;
-    border-radius: 46px;
-    box-shadow:
-      inset 0 0 0 0.5px rgba(255, 255, 255, 0.04),
-      0 0 0 0.5px rgba(0, 0, 0, 0.9);
-  }
-
-  .phone-display {
-    position: relative;
-    border-radius: 38px;
-    overflow: hidden;
-    background: #000;
-  }
-
-  .phone-status-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 55;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 22px 0;
-    height: 44px;
-    color: #1c1c1e;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
-  }
-
-  .phone-status-time {
-    min-width: 54px;
-  }
-
-  .phone-status-icons {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    min-width: 54px;
-    justify-content: flex-end;
-  }
-
-  .phone-icon-signal {
-    display: flex;
-    align-items: flex-end;
-    gap: 1px;
-    height: 10px;
-  }
-
-  .phone-icon-signal span {
-    display: block;
-    width: 3px;
-    background: #1c1c1e;
-    border-radius: 0.5px;
-  }
-
-  .phone-icon-signal span:nth-child(1) { height: 3px; }
-  .phone-icon-signal span:nth-child(2) { height: 5px; }
-  .phone-icon-signal span:nth-child(3) { height: 7px; }
-  .phone-icon-signal span:nth-child(4) { height: 10px; }
-
-  .phone-icon-wifi {
-    width: 15px;
-    height: 11px;
-    color: #1c1c1e;
-  }
-
-  .phone-icon-wifi svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .phone-icon-battery {
-    display: flex;
-    align-items: center;
-    gap: 1px;
-  }
-
-  .phone-battery-body {
-    width: 22px;
-    height: 10px;
-    border: 1.5px solid #1c1c1e;
-    border-radius: 2.5px;
-    padding: 1.5px;
-    position: relative;
-  }
-
-  .phone-battery-fill {
-    width: 75%;
-    height: 100%;
-    background: #1c1c1e;
-    border-radius: 1px;
-  }
-
-  .phone-battery-cap {
-    width: 1.5px;
-    height: 4px;
-    background: #1c1c1e;
-    border-radius: 0 1px 1px 0;
-  }
-
-  .phone-dynamic-island {
-    position: absolute;
-    top: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 60;
-    width: 92px;
-    height: 26px;
-    background: #000;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 10px;
-    box-shadow:
-      0 0 0 0.5px rgba(255, 255, 255, 0.06),
-      0 4px 12px rgba(0, 0, 0, 0.35);
-  }
-
-  .phone-camera-lens {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #1a1a3a 0%, #0a0a14 55%, #000 100%);
-    box-shadow:
-      inset 0 0 2px rgba(80, 80, 160, 0.4),
-      0 0 0 0.5px rgba(255, 255, 255, 0.08);
-  }
-
-  .phone-app-viewport {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #f5f6f7;
-    position: relative;
-    isolation: isolate;
-    transform: translateZ(0);
-    container-type: inline-size;
-    container-name: phone;
-    padding-top: 48px;
-    padding-bottom: 20px;
-    box-sizing: border-box;
-  }
-
-  /* Simulate mobile viewport — override viewport-based units inside the phone */
-  .phone-app-viewport .mobile-app-root {
-    min-height: 100% !important;
-    height: 100% !important;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  /* Hide decorative shapes that overflow on narrow mobile width */
-  .phone-app-viewport .floating-shape {
-    display: none;
-  }
-
-  .phone-home-indicator {
-    position: absolute;
-    bottom: 7px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 55;
-    width: 112px;
-    height: 4px;
-    background: rgba(0, 0, 0, 0.22);
-    border-radius: 100px;
+    @apply w-full px-4 py-3 rounded-xl bg-white border border-[#dce8e0]
+           text-text-dark placeholder:text-text-muted
+           transition-all duration-200
+           focus:outline-none focus:border-green-mid;
   }
 }
 
@@ -401,52 +82,29 @@
   .text-balance {
     text-wrap: balance;
   }
-
-  .delay-100 {
-    animation-delay: 100ms;
-  }
-
-  .delay-200 {
-    animation-delay: 200ms;
-  }
-
-  .delay-300 {
-    animation-delay: 300ms;
-  }
-
-  .delay-400 {
-    animation-delay: 400ms;
-  }
-
-  .delay-500 {
-    animation-delay: 500ms;
-  }
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-neutral-tint;
+  @apply bg-green-paler;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-sage/30 rounded-full;
+  @apply bg-green-mid/30 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-sage/50;
+  @apply bg-green-mid/50;
 }
 
-/* Smooth scroll offset for fixed header */
 [id] {
   scroll-margin-top: 80px;
 }
 
-/* Chat typing indicator */
 .typing-indicator {
   display: flex;
   gap: 4px;
@@ -457,7 +115,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #7FB77E;
+  background-color: #1f8a56;
   animation: typingBounce 1.4s infinite ease-in-out both;
 }
 
@@ -470,7 +128,9 @@
 }
 
 @keyframes typingBounce {
-  0%, 80%, 100% {
+  0%,
+  80%,
+  100% {
     transform: scale(0.8);
     opacity: 0.5;
   }
@@ -480,228 +140,8 @@
   }
 }
 
-/* Organic background shapes */
-.organic-shape {
-  position: absolute;
-  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  background: linear-gradient(135deg, rgba(127, 183, 126, 0.1) 0%, rgba(223, 245, 225, 0.2) 100%);
-  animation: morphShape 8s ease-in-out infinite;
-}
-
-@keyframes morphShape {
-  0%, 100% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  }
-  50% {
-    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none;
   }
 }
-
-@keyframes phoneEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(28px);
-    box-shadow:
-      0 0 0 0.5px rgba(180, 180, 190, 0.5),
-      0 0 0 1px rgba(60, 60, 68, 0.35),
-      0 1px 3px rgba(255, 255, 255, 0.25) inset,
-      0 -1px 4px rgba(0, 0, 0, 0.18) inset,
-      0 4px 12px rgba(0, 0, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    box-shadow:
-      0 0 0 0.5px rgba(180, 180, 190, 0.5),
-      0 0 0 1px rgba(60, 60, 68, 0.35),
-      0 1px 3px rgba(255, 255, 255, 0.25) inset,
-      0 -1px 4px rgba(0, 0, 0, 0.18) inset,
-      0 30px 60px rgba(0, 0, 0, 0.5),
-      0 12px 24px rgba(0, 0, 0, 0.25);
-  }
-}
-
-.animate-phone-enter {
-  animation: phoneEnter 600ms ease-out forwards;
-}
-
-/* --------------------------------------------------------------------------
- * iPhone-style health alert notification
- * ------------------------------------------------------------------------ */
-
-@keyframes health-alert-drop-in {
-  0% {
-    transform: translateY(calc(-100% - 18px));
-    opacity: 0;
-  }
-  55% {
-    transform: translateY(5px);
-    opacity: 1;
-  }
-  75% {
-    transform: translateY(-2px);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes health-alert-slide-up {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(calc(-100% - 20px));
-    opacity: 0;
-  }
-}
-
-.health-alert-notification {
-  pointer-events: none;
-  z-index: 75;
-}
-
-.health-alert-notification--phone {
-  position: absolute;
-  top: 50px;
-  left: 10px;
-  right: 10px;
-}
-
-.health-alert-notification--mobile {
-  position: fixed;
-  top: max(12px, env(safe-area-inset-top, 12px));
-  left: 12px;
-  right: 12px;
-  z-index: 10000;
-}
-
-.health-alert-notification--enter {
-  animation: health-alert-drop-in 620ms cubic-bezier(0.22, 1.05, 0.36, 1) forwards;
-}
-
-.health-alert-notification--visible {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.health-alert-notification--exit {
-  animation: health-alert-slide-up 520ms cubic-bezier(0.4, 0, 0.9, 0.3) forwards;
-}
-
-.health-alert-notification__card {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  border: 0.5px solid rgba(255, 255, 255, 0.55);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.14),
-    0 2px 8px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -0.5px 0 rgba(255, 255, 255, 0.35);
-}
-
-.health-alert-notification__icon-wrap {
-  flex-shrink: 0;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-.health-alert-notification__icon {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.health-alert-notification__body {
-  min-width: 0;
-  flex: 1;
-}
-
-.health-alert-notification__app {
-  font-size: 12px;
-  font-weight: 600;
-  color: #1c1c1e;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
-}
-
-.health-alert-notification__message {
-  margin-top: 1px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #3a3a3c;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
-}
-
-/* --------------------------------------------------------------------------
- * Awareness section — soft fade-blend images (no solid borders)
- * ------------------------------------------------------------------------ */
-
-.awareness-image-blend {
-  position: relative;
-  width: calc(100% + 2rem);
-  height: 10.5rem;
-  margin: -0.5rem -1rem 0.5rem;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.awareness-image-blend img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border: none;
-  border-radius: 0;
-  display: block;
-  transform: scale(1.06);
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 14%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.85) 86%, transparent 100%),
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.9) 90%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 14%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.85) 86%, transparent 100%),
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 1) 50%, rgba(0, 0, 0, 0.9) 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-}
-
-.awareness-image-blend::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 78% 68% at 50% 48%,
-    transparent 42%,
-    rgba(245, 246, 247, 0.35) 72%,
-    rgba(245, 246, 247, 0.92) 100%
-  );
-}
-
-.awareness-image-blend::before {
-  content: '';
-  position: absolute;
-  inset: -6px;
-  z-index: 1;
-  pointer-events: none;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, transparent 58%, black 100%);
-  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, transparent 58%, black 100%);
-  opacity: 0.55;
-}
-

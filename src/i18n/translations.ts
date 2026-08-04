@@ -120,7 +120,7 @@ export const translations: Record<Language, Translations> = {
       appName: 'Sehat Dost',
       message: 'Be aware of dengue !!',
     },
-    pageTitle: 'Sehat Dost - Healthcare Awareness',
+    pageTitle: 'SEHATDOST — सेहतदोस्त | Trusted Health Information',
   },
   hi: {
     hero: {
@@ -183,6 +183,6 @@ export const translations: Record<Language, Translations> = {
       appName: 'Sehat Dost',
       message: 'डेंगू से सावधान रहें !!',
     },
-    pageTitle: 'Sehat Dost - स्वास्थ्य जागरूकता',
+    pageTitle: 'SEHATDOST — सेहतदोस्त | विश्वसनीय स्वास्थ्य जानकारी',
   },
 };
